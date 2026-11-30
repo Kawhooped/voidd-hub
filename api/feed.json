@@ -2,7 +2,7 @@
   "hub": "VOIDD Web Experiments",
   "author": "VOIDD Labs",
   "home": "https://kawhooped.github.io/voidd-hub/",
-  "updated_at": "2026-11-24",
+  "updated_at": "2026-11-30",
   "projects": [
     {
       "id": "sonora-music-to-art",
@@ -92,7 +92,7 @@
     },
     {
       "id": "void-foundry",
-      "title": "VOID Foundry",
+      "title": "VOID App Foundry v0.3.1",
       "type": "tool",
       "tags": [
         "templates",
@@ -102,7 +102,7 @@
         "development"
       ],
       "url": "https://kawhooped.github.io/voidd-hub/foundry/",
-      "description": "A reusable construction kit for VOID projects, with starter blueprints for websites, AI simulation worlds, and interactive browser applications."
+      "description": "Build browser apps with FoundryScript. Parse and serialize app structures, run interactive previews, edit object graphs, test actions, and export standalone HTML."
     },
     {
       "id": "midjourney-chat-studio",
