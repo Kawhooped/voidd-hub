@@ -1,56 +1,548 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090a12">
-<meta name="description" content="VOID Foundry — reusable templates and building blocks for making websites, apps, and AI worlds faster.">
-<title>VOID Foundry | VOID.LIFE</title>
+<html><head><meta charset="utf-8"><title>VOID App Foundry</title>
 <style>
-:root{color-scheme:dark;--bg:#090a12;--panel:#131728;--line:#2c3149;--ink:#f3f1fc;--muted:#a6a5ba;--violet:#bba5ff;--cyan:#83e5eb}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#292044,transparent 38%),var(--bg);color:var(--ink);font:15px/1.6 system-ui,sans-serif}
-a{color:inherit;text-decoration:none}.wrap{width:min(1080px,calc(100% - 36px));margin:auto}
-header{height:70px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff18}
-.brand{font-size:12px;font-weight:900;letter-spacing:.3em;color:#ded4ff}nav{display:flex;gap:20px;font-size:13px;color:#c8c5d9}
-.hero{padding:70px 0 42px}.eyebrow,.tag{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--cyan)}
-h1{font-size:clamp(42px,8vw,76px);line-height:1;letter-spacing:-.07em;margin:14px 0 18px;font-weight:550}h1 em{font-family:Georgia,serif;color:var(--violet);font-weight:400}
-.lede{max-width:650px;color:var(--muted);font-size:17px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:28px 0 52px}
-.card{padding:22px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#191c30,#101421);display:flex;flex-direction:column;min-height:285px}
-.icon{font-size:27px}.card h2{font-size:21px;margin:13px 0 8px;letter-spacing:-.04em}.card p{font-size:13px;color:var(--muted);margin:0 0 18px}.card ul{padding-left:18px;color:#d0cee0;font-size:12px;margin:0 0 20px}.card li{margin:4px 0}
-.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:auto}.button{border:0;border-radius:9px;padding:10px 13px;background:var(--violet);color:#171222;font:700 12px system-ui;cursor:pointer}.button.secondary{background:#ffffff09;border:1px solid var(--line);color:var(--ink)}
-.note{border:1px solid var(--line);border-radius:14px;padding:22px;background:#ffffff06;margin-bottom:45px}.note h2{margin:0 0 8px;font-size:19px}.note p{color:var(--muted);margin:0;font-size:13px}
-footer{border-top:1px solid #ffffff18;padding:20px 0 30px;color:var(--muted);font-size:12px}
-.status{min-height:20px;color:var(--cyan);font-size:12px;margin-top:12px}
-@media(max-width:760px){.grid{grid-template-columns:1fr}.hero{padding-top:48px}.card{min-height:0}header{height:auto;padding:18px 0;align-items:flex-start;gap:14px}nav{gap:12px;flex-wrap:wrap;justify-content:flex-end}}
-</style>
-</head>
-<body><div class="wrap">
-<header><a class="brand" href="../">V O I D . L I F E</a><nav><a href="../">Home</a><a href="../apps/command-center/">Command Center</a><a href="../explore.html">Explore</a><a href="../create.html">Create</a></nav></header>
+:root{--bg:#0a0a12;--p:#12121c;--p2:#1a1a28;--l:#2a2a3e;--ink:#e8e8f0;--dim:#8a8aa0;--a:#a879ff;--a2:#7de2d1;--w:#ff6b6b;--m:ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:13px system-ui}
+#app{display:grid;grid-template-rows:44px 1fr;height:100vh}
+header{display:flex;align-items:center;gap:12px;padding:0 14px;border-bottom:1px solid var(--l);background:var(--p)}
+h1{font-size:13px;margin:0;letter-spacing:.5px}h1 span{color:var(--a)}.sp{flex:1}
+button{background:var(--p2);color:var(--ink);border:1px solid var(--l);padding:6px 12px;border-radius:6px;cursor:pointer;font:inherit;font-size:12px}
+button:hover{border-color:var(--a)}button.p{background:var(--a);color:#0a0a12;border-color:var(--a);font-weight:600}
+main{display:grid;grid-template-columns:1fr 1fr;height:100%;overflow:hidden}
+.pane{display:flex;flex-direction:column;border-right:1px solid var(--l);overflow:hidden}.pane:last-child{border:0}
+.ph{padding:8px 12px;border-bottom:1px solid var(--l);background:var(--p);display:flex;gap:8px;align-items:center;font-size:11px;letter-spacing:1px;color:var(--dim);text-transform:uppercase}
+.ph button{background:0;color:var(--dim);padding:3px 8px;font-size:11px}.ph button:hover{color:var(--a);border-color:var(--a)}
+#src{flex:1;border:0;outline:0;background:#08080f;color:var(--ink);padding:14px;font:12px/1.55 var(--m);tab-size:2}
+#status{padding:6px 12px;border-top:1px solid var(--l);background:var(--p);font:11px var(--m);color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#status.e{color:var(--w)}#status.o{color:var(--a2)}
+#pw{flex:1;overflow:auto;background:#05050a;padding:16px}
+.tools{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px;border-bottom:1px solid var(--l);background:var(--p)}
+.tool{background:var(--p2);border:1px solid var(--l);color:var(--ink);padding:6px 10px;border-radius:5px;cursor:pointer;font-size:11px}
+.tool:hover{border-color:var(--a2);color:var(--a2)}
+dialog{background:var(--p);color:var(--ink);border:1px solid var(--l);border-radius:10px;padding:0;width:min(900px,92vw);max-height:85vh}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+.dh{padding:12px 16px;border-bottom:1px solid var(--l);display:flex;gap:8px;align-items:center}.dh h3{margin:0;font-size:13px}
+dialog textarea{width:100%;height:65vh;border:0;background:#08080f;color:var(--ink);font:11px/1.6 var(--m);padding:12px;outline:0;resize:none;display:block}
+.vfs-app{background:var(--vfs-bg,#101018);border-radius:10px;padding:20px;border:1px solid #222232;color:#eee}
+.vfs-screen{display:flex;flex-direction:column;gap:12px}
+.vfs-screen h2{margin:0 0 4px;font-size:18px;color:var(--vfs-accent,#a879ff)}
+.vfs-text{font-size:14px}
+.vfs-display{font:600 22px var(--m);color:var(--vfs-accent,#a879ff);padding:8px 12px;background:rgba(255,255,255,.04);border-radius:6px;display:inline-block;min-width:60px;text-align:center}
+.vfs-button{background:var(--vfs-accent,#a879ff);color:#0a0a12;border:0;padding:9px 16px;border-radius:6px;font:600 13px system-ui;cursor:pointer;align-self:flex-start}
+.vfs-button:hover{filter:brightness(1.1)}
+.vfs-input{background:rgba(255,255,255,.06);color:#eee;border:1px solid #333348;padding:8px 10px;border-radius:6px;font:13px inherit}
+.vfs-input:focus{outline:0;border-color:var(--vfs-accent,#a879ff)}
+.vfs-list{display:flex;flex-direction:column;gap:6px}
+.vfs-list-item{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.03);padding:8px 12px;border-radius:6px}
+.vfs-list-item span{flex:1}.vfs-list-item button{background:0;color:var(--w);border:1px solid #ff6b6b55;padding:3px 8px;border-radius:4px;cursor:pointer;font-size:11px}
+.vfs-empty{opacity:.5;font-size:14px}
+</style></head><body>
+<div id="app">
+<header><h1>VOID <span>App Foundry</span></h1><div class="sp"></div>
+<button id="load">Example</button><button id="test">Tests</button><button id="exp">Export</button><button id="run" class="p">Run ▶</button></header>
 <main>
-<section class="hero"><div class="eyebrow">VOID / BUILD SYSTEMS</div><h1>Make once.<br><em>Build upon it.</em></h1><p class="lede">VOID Foundry is the reusable construction kit for our network. Start from a working pattern, change the configuration, and carry improvements back into the shared template.</p></section>
-<section class="grid" aria-label="Starter templates">
-<article class="card"><div class="icon">◈</div><div class="tag">Foundation 01</div><h2>Website Starter</h2><p>A responsive static-site foundation for new VOID pages and small websites.</p><ul><li>Design tokens and layout</li><li>Accessible navigation</li><li>Metadata and mobile support</li></ul><div class="actions"><a class="button" href="../templates/website-starter/template.json">View blueprint ↗</a><button class="button secondary" data-copy="website-starter">Copy config</button></div></article>
-<article class="card"><div class="icon">✳</div><div class="tag">Foundation 02</div><h2>AI World Starter</h2><p>A model-independent simulation blueprint for characters, worlds, memory, and decisions.</p><ul><li>Character profiles and goals</li><li>World state and action protocol</li><li>Memory, knowledge, and validation</li></ul><div class="actions"><a class="button" href="../templates/ai-world-starter/template.json">View blueprint ↗</a><button class="button secondary" data-copy="ai-world-starter">Copy config</button></div></article>
-<article class="card"><div class="icon">▧</div><div class="tag">Foundation 03</div><h2>Interactive App Starter</h2><p>A browser-app foundation for tools, games, experiments, and interactive interfaces.</p><ul><li>Separated state and interface</li><li>Local persistence pattern</li><li>Test and export checklist</li></ul><div class="actions"><a class="button" href="../templates/interactive-app-starter/template.json">View blueprint ↗</a><button class="button secondary" data-copy="interactive-app-starter">Copy config</button></div></article>
-<article class="card"><div class="icon">⌕</div><div class="tag">Foundation 04</div><h2>Model Browser</h2><p>Search the public Hugging Face catalog, inspect model files, compare formats and download weights directly to your device.</p><ul><li>Search by model or task</li><li>Inspect file sizes and formats</li><li>Download individual files</li></ul><div class="actions"><a class="button" href="../apps/model-browser/">Open Model Browser ↗</a></div></article>
+<section class="pane"><div class="ph"><span>FoundryScript</span><div class="sp"></div><button id="reset">Reset</button><button id="rts">Round-trip</button></div>
+<textarea id="src" spellcheck="false"></textarea>
+<div class="tools" id="tools"></div>
+<div id="status">Ready.</div></section>
+<section class="pane"><div class="ph"><span>Preview</span><div class="sp"></div><button id="clr">Clear State</button></div>
+<div id="pw"><div id="pv"></div></div>
 </section>
-<section class="note"><h2>First live experiment</h2><p>Explore the first reusable AI-world simulation: four residents, turn-based actions, a world ledger, and browser-persistent memories.</p><p><a href="../apps/living-worlds/" style="color:#bba5ff;font-weight:700">Enter Living Worlds ↗</a></p></section>
-<section class="note"><h2>The reuse loop</h2><p>Choose a starter → configure it → build the project → test the result → extract reusable improvements → update the starter. Templates are blueprints; each one documents what exists and what still needs implementation.</p><div class="status" id="status" role="status" aria-live="polite"></div></section>
-</main>
-<footer><a href="../">← VOID.LIFE</a> · <a href="../templates/README.md">Template documentation</a> · VOID Foundry</footer>
-</div>
+</main></div>
+<dialog id="dlg"><div class="dh"><h3 id="dt">Output</h3><div class="sp"></div>
+<button class="tool" id="cpy">Copy</button><button class="tool" id="clse">Close</button></div>
+<textarea id="out" readonly></textarea></dialog>
+
 <script>
-const status=document.getElementById('status');
-document.querySelectorAll('[data-copy]').forEach(button=>button.addEventListener('click',async()=>{
- const id=button.dataset.copy;
- try{
-  const response=await fetch('../templates/'+id+'/template.json');
-  if(!response.ok)throw new Error('Could not load blueprint');
-  const data=await response.text();
-  await navigator.clipboard.writeText(data);
-  status.textContent=id+' configuration copied.';
- }catch(error){status.textContent='Copy unavailable here. Open the blueprint link to view the configuration.';}
-}));
+/* ============================================================
+   FOUNDRY v0.3.1 — three modules, one contract
+   [A] text ⇄ ObjectGraph  (pure, lossless)
+   [B] ObjectGraph + store → DOM
+   [C] editor; delegates to [A],[B]
+   Compression: unified node pipeline, shared helpers,
+   one serialization walk, table-driven dispatch.
+   ============================================================ */
+
+/* ---------- [A] PARSER ---------- */
+class PErr extends Error {
+  constructor(m, L, C) { super(m); this.line = L; this.col = C; }
+  toString() { return \`Line \${this.line}, col \${this.col}: \${this.message}\`; }
+}
+
+function lex(src) {
+  const T = []; let i = 0, L = 1, C = 1;
+  const push = (t, v, l, c) => T.push({ t, v, L: l, C: c });
+  const adv = n => { i += n; C += n; };
+  while (i < src.length) {
+    const c = src[i];
+    if (c === '\n') { L++; C = 1; i++; continue; }
+    if (/\s/.test(c)) { adv(1); continue; }
+    if (c === '/' && src[i + 1] === '/' || c === '#') { while (i < src.length && src[i] !== '\n') adv(1); continue; }
+    const sc = C;
+    if (c === '"') {
+      let j = i + 1, v = '';
+      while (j < src.length && src[j] !== '"') {
+        if (src[j] === '\\') { v += src[j + 1] ?? ''; j += 2; } else v += src[j++];
+      }
+      if (src[j] !== '"') throw new PErr('unterminated string', L, sc);
+      push('S', v, L, sc); adv(j + 1 - i); continue;
+    }
+    if (/[0-9]/.test(c) || c === '-' && /[0-9]/.test(src[i + 1])) {
+      let j = i + 1; while (j < src.length && /[0-9.]/.test(src[j])) j++;
+      push('N', +src.slice(i, j), L, sc); adv(j - i); continue;
+    }
+    if ('{}[]():,=.@'.includes(c)) { push('P', c, L, sc); adv(1); continue; }
+    if (/[A-Za-z_]/.test(c)) {
+      let j = i + 1; while (j < src.length && /\w/.test(src[j])) j++;
+      push('I', src.slice(i, j), L, sc); adv(j - i); continue;
+    }
+    throw new PErr(\`unexpected '\${c}'\`, L, sc);
+  }
+  push('E', null, L, C);
+  return T;
+}
+
+const nid = () => 'obj_' + Math.random().toString(36).slice(2, 8);
+
+function parse(src) {
+  const T = lex(src);
+  let p = 0;
+  const pk = o => T[p + (o || 0)], nx = () => T[p++];
+  const bad = (m, t) => { const x = t ?? pk(); throw new PErr(m, x.L, x.C); };
+  const ex = (t, v) => {
+    const k = nx();
+    if (k.t !== t || v !== undefined && k.v !== v) bad(\`expected \${v ?? t}, got \${k.v ?? k.t}\`, k);
+    return k;
+  };
+  const mt = (t, v) => pk().t === t && (v === undefined || pk().v === v) ? T[p++] : null;
+  const id = () => ex('I').v;
+  const oid = () => mt('P', '@') ? ex('I').v : nid();
+
+  const val = () => {
+    const k = pk();
+    if (k.t === 'S' || k.t === 'N') { p++; return k.v; }
+    if (k.t === 'I') {
+      p++;
+      return k.v === 'true' ? true : k.v === 'false' ? false : k.v === 'null' ? null : k.v;
+    }
+    if (mt('P', '[')) {
+      const a = [];
+      if (!mt('P', ']')) { do a.push(val()); while (mt('P', ',')); ex('P', ']'); }
+      return a;
+    }
+    bad('bad value', k);
+  };
+
+  const path = () => { let n = id(); while (mt('P', '.')) n += '.' + id(); return n; };
+
+  const expr = () => {
+    const k = pk();
+    if (k.t === 'N' || k.t === 'S') { p++; return { k: 'l', v: k.v }; }
+    if (k.t === 'I') {
+      if (k.v === 'AUTO_ID') { p++; return { k: 'a' }; }
+      if (k.v === 'INPUT') { p++; ex('P', '('); const q = ex('S').v; ex('P', ')'); return { k: 'i', q }; }
+      return { k: 'p', p: path() };
+    }
+    bad('bad expression', k);
+  };
+
+  const action = () => {
+    const kw = id();
+    if (kw === 'INCREMENT') { const pa = path(); ex('I', 'BY'); return { op: 'INCREMENT', path: pa, by: ex('N').v }; }
+    if (kw === 'DELETE') return { op: 'DELETE', path: path() };
+    if (kw === 'SET') { const pa = path(); ex('P', '='); return { op: 'SET', path: pa, expr: expr() }; }
+    if (kw === 'NAVIGATE') return { op: 'NAVIGATE', target: ex('S').v };
+    if (kw === 'CREATE') {
+      const ref = id(); ex('I', 'IN'); const col = id(); ex('P', '{');
+      const f = [];
+      while (!mt('P', '}')) { f.push({ name: id(), expr: (ex('P', ':'), expr()) }); mt('P', ','); }
+      return { op: 'CREATE', ref, collection: col, fields: f };
+    }
+    bad(\`unknown action '\${kw}'\`);
+  };
+
+  const conns = o => { while (mt('I', 'CONNECT')) { const kind = ex('S').v; ex('I', 'TO'); o.connections.push({ kind, to: ex('I').v }); } };
+  const cfg = o => { if (mt('I', 'CONFIG')) { ex('P', '{'); while (!mt('P', '}')) { const k = id(); ex('P', ':'); o.configuration[k] = val(); mt('P', ','); } } };
+
+  const node = () => {
+    const kw = id(), o = { id: oid(), type: kw, name: '', properties: {}, actions: [], connections: [], configuration: {}, children: [] };
+    if (kw === 'TEXT') { o.properties.text = ex('S').v; o.name = 'text'; }
+    else if (kw === 'DISPLAY') { o.properties.path = path(); o.name = o.properties.path; }
+    else if (kw === 'INPUT') { o.properties.label = ex('S').v; o.properties.var = id(); o.name = o.properties.label; }
+    else if (kw === 'BUTTON') {
+      o.name = ex('S').v; ex('P', '{');
+      while (mt('I', 'DO')) { ex('P', ':'); o.actions.push(action()); }
+      conns(o); cfg(o); ex('P', '}');
+    } else if (kw === 'LIST') {
+      o.properties.source = id(); o.name = o.properties.source; ex('P', '{');
+      while (!mt('P', '}')) {
+        const k = id();
+        if (k === 'SHOW') { ex('P', ':'); o.properties.show = path(); }
+        else if (k === 'ACTION') {
+          const l = ex('S').v; ex('P', '{'); ex('I', 'DO'); ex('P', ':');
+          o.properties.del = { label: l, action: action() }; ex('P', '}');
+        } else bad(\`bad list clause '\${k}'\`);
+      }
+    } else bad(\`unknown node '\${kw}'\`);
+    return o;
+  };
+
+  ex('I', 'APP');
+  const g = { id: nid(), type: 'APP', name: ex('S').v, properties: { theme: {}, data: {} }, actions: [], connections: [], configuration: {}, children: [] };
+  ex('P', '{');
+  while (!mt('P', '}')) {
+    const k = id();
+    if (k === 'id') { ex('P', ':'); g.id = ex('S').v; }
+    else if (k === 'version') { ex('P', ':'); g.properties.version = ex('N').v; }
+    else if (k === 'THEME' || k === 'DATA') {
+      const dst = k === 'THEME' ? g.properties.theme : g.properties.data;
+      ex('P', '{'); while (!mt('P', '}')) { const t = id(); ex('P', ':'); dst[t] = val(); mt('P', ','); }
+    }
+    else if (k === 'SCREEN') {
+      const o = { id: oid(), type: 'SCREEN', name: ex('S').v, properties: {}, actions: [], connections: [], configuration: {}, children: [] };
+      ex('P', '{'); while (!mt('P', '}')) o.children.push(node()); g.children.push(o);
+    }
+    else bad(\`unknown app clause '\${k}'\`);
+  }
+  const tail = nx();
+  if (tail.t !== 'E') bad(\`unexpected '\${tail.v ?? tail.t}' after APP\`, tail);
+  return g;
+}
+
+/* ---------- [A] SERIALIZE ---------- */
+function serialize(g) {
+  const q = s => '"' + String(s).replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '"';
+  const val = v => typeof v === 'string' ? q(v) : Array.isArray(v) ? '[' + v.map(val).join(', ') + ']' : v === null ? 'null' : String(v);
+  const expr = e => !e ? 'null' : e.k === 'l' ? (typeof e.v === 'string' ? q(e.v) : String(e.v)) : e.k === 'a' ? 'AUTO_ID' : e.k === 'i' ? \`INPUT(\${q(e.q)})\` : e.p;
+  const action = a => a.op === 'INCREMENT' ? \`INCREMENT \${a.path} BY \${a.by}\`
+    : a.op === 'DELETE' ? \`DELETE \${a.path}\`
+    : a.op === 'SET' ? \`SET \${a.path} = \${expr(a.expr)}\`
+    : a.op === 'NAVIGATE' ? \`NAVIGATE \${q(a.target)}\`
+    : a.op === 'CREATE' ? \`CREATE \${a.ref} IN \${a.collection} { \${a.fields.map(f => \`\${f.name}: \${expr(f.expr)}\`).join(', ')} }\`
+    : (() => { throw new Error(\`unknown action \${a.op}\`); })();
+
+  const connLine = (o, pad) => o.connections.map(c => \`\${pad}CONNECT \${q(c.kind)} TO \${c.to}\n\`).join('');
+  const cfgLine = (o, pad) => {
+    const ks = Object.keys(o.configuration || {});
+    return ks.length ? \`\${pad}CONFIG { \${ks.map(k => \`\${k}: \${val(o.configuration[k])}\`).join(', ')} }\n\` : '';
+  };
+  const inlineConn = o => o.connections.map(c => \` CONNECT \${q(c.kind)} TO \${c.to}\`).join('');
+  const inlineCfg = o => {
+    const ks = Object.keys(o.configuration || {});
+    return ks.length ? \` CONFIG { \${ks.map(k => \`\${k}: \${val(o.configuration[k])}\`).join(', ')} }\` : '';
+  };
+
+  const node = (o, ind) => {
+    const pad = '  '.repeat(ind), at = o.id ? \`@\${o.id} \` : '', head = \`\${pad}\${o.type} \${at}\`.trimEnd();
+    if (o.type === 'TEXT') return \`\${head} \${q(o.properties.text)}\${inlineConn(o)}\${inlineCfg(o)}\`;
+    if (o.type === 'DISPLAY') return \`\${head} \${o.properties.path}\${inlineConn(o)}\${inlineCfg(o)}\`;
+    if (o.type === 'INPUT') return \`\${head} \${q(o.properties.label)} \${o.properties.var}\${inlineConn(o)}\${inlineCfg(o)}\`;
+    if (o.type === 'BUTTON') {
+      let s = \`\${head} \${q(o.name)} {\n\`;
+      for (const a of o.actions) s += \`\${pad}  DO: \${action(a)}\n\`;
+      s += connLine(o, pad + '  ') + cfgLine(o, pad + '  ') + \`\${pad}}\`;
+      return s;
+    }
+    if (o.type === 'LIST') {
+      let s = \`\${head} \${o.properties.source} {\n\`;
+      if (o.properties.show) s += \`\${pad}  SHOW: \${o.properties.show}\n\`;
+      if (o.properties.del) s += \`\${pad}  ACTION \${q(o.properties.del.label)} {\n\${pad}    DO: \${action(o.properties.del.action)}\n\${pad}  }\n\`;
+      s += connLine(o, pad + '  ') + cfgLine(o, pad + '  ') + \`\${pad}}\`;
+      return s;
+    }
+    throw new Error(\`unknown node \${o.type}\`);
+  };
+
+  const screen = o => \`  SCREEN \${o.id ? '@' + o.id + ' ' : ''}\${q(o.name)} {\n\${o.children.map(c => node(c, 2)).join('\n')}\n  }\`;
+  const th = Object.entries(g.properties.theme || {}).map(([k, v]) => \`\${k}: \${val(v)}\`).join(', ');
+  const dt = Object.entries(g.properties.data || {}).map(([k, v]) => \`\${k}: \${val(v)}\`).join(', ');
+  let s = \`APP \${q(g.name)} {\n  id: \${q(g.id)}\n\`;
+  if (g.properties.version != null) s += \`  version: \${g.properties.version}\n\`;
+  if (th) s += \`  THEME { \${th} }\n\`;
+  if (dt) s += \`  DATA { \${dt} }\n\`;
+  for (const sc of g.children) s += screen(sc) + '\n';
+  return s + '}\n';
+}
+
+/* ---------- editObject ---------- */
+function findById(n, id) {
+  if (!n || typeof n !== 'object') return null;
+  if (n.id === id) return n;
+  for (const c of n.children || []) { const f = findById(c, id); if (f) return f; }
+  return null;
+}
+function editObject(g, id, patch) {
+  const f = findById(g, id);
+  if (!f) throw new Error(\`No object \${id}\`);
+  return Object.assign(f, patch), g;
+}
+
+/* ---------- [B] RUNTIME ---------- */
+function runtimeFactory(g, mount, opts = {}) {
+  const store = opts.store ?? structuredClone(g.properties.data ?? {});
+  for (const k of Object.keys(g.properties.data ?? {})) if (!(k in store)) store[k] = structuredClone(g.properties.data[k]);
+
+  const get = p => p.split('.').reduce((o, k) => o == null ? undefined : o[k], store);
+  const set = (p, v) => { const ks = p.split('.'); let o = store; for (let i = 0; i < ks.length - 1; i++) o = o[ks[i]]; o[ks[ks.length - 1]] = v; };
+
+  const ev = e => !e ? undefined : e.k === 'l' ? e.v : e.k === 'a' ? nid() : e.k === 'i' ? (prompt(e.q) ?? '') : get(e.p);
+
+  const resolveShow = (show, item) => {
+    if (!show) return '';
+    const [h, ...rest] = show.split('.');
+    let cur = item;
+    if (!(h === item.type || h === item.name)) rest.unshift(...show.split('.'));
+    for (const k of rest) cur = cur?.properties?.[k] ?? cur?.[k];
+    return cur ?? JSON.stringify(item);
+  };
+
+  const del = (path, ctx) => {
+    const head = path.split('.')[0];
+    if (ctx?.item?.id && ctx.collectionName) {
+      const a = get(ctx.collectionName);
+      if (Array.isArray(a)) { const i = a.findIndex(x => x.id === ctx.item.id); if (i >= 0) { a.splice(i, 1); return true; } }
+    }
+    for (const k of Object.keys(store)) {
+      const v = store[k];
+      if (Array.isArray(v)) { const i = v.findIndex(x => x.id === head); if (i >= 0) { v.splice(i, 1); return true; } }
+    }
+    const ks = path.split('.'); let o = store;
+    for (let i = 0; i < ks.length - 1; i++) o = o?.[ks[i]];
+    if (o && ks[ks.length - 1] in o) { delete o[ks[ks.length - 1]]; return true; }
+    return false;
+  };
+
+  const run = (a, ctx) => {
+    if (!a) return false;
+    switch (a.op) {
+      case 'INCREMENT': { const c = get(a.path) ?? 0; set(a.path, (typeof c === 'number' ? c : 0) + a.by); return true; }
+      case 'SET': set(a.path, ev(a.expr)); return true;
+      case 'DELETE': return del(a.path, ctx);
+      case 'CREATE': {
+        const arr = get(a.collection); if (!Array.isArray(arr)) return false;
+        const it = { id: nid(), type: a.ref, name: a.ref, properties: {}, actions: [], connections: [], configuration: {}, children: [] };
+        for (const f of a.fields) it.properties[f.name] = ev(f.expr);
+        arr.push(it); return true;
+      }
+      case 'NAVIGATE': { const i = g.children.findIndex(s => s.name === a.target); if (i >= 0) { g.properties.__screen = i; return true; } return false; }
+    }
+    return false;
+  };
+
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+  const renderNode = n => {
+    if (n.type === 'TEXT') return el('div', 'vfs-text', n.properties.text);
+    if (n.type === 'DISPLAY') { const v = get(n.properties.path); return el('div', 'vfs-display', v === undefined ? '—' : String(v)); }
+    if (n.type === 'INPUT') {
+      const e = el('input', 'vfs-input'); e.placeholder = n.properties.label; e.value = store[n.properties.var] ?? '';
+      e.oninput = () => { store[n.properties.var] = e.value; }; return e;
+    }
+    if (n.type === 'BUTTON') {
+      const e = el('button', 'vfs-button', n.name);
+      e.onclick = () => { for (const a of n.actions) run(a); render(); }; return e;
+    }
+    if (n.type === 'LIST') {
+      const arr = get(n.properties.source), w = el('div', 'vfs-list');
+      if (!Array.isArray(arr) || !arr.length) w.appendChild(el('div', 'vfs-empty', '(empty)'));
+      else for (const item of arr) {
+        const r = el('div', 'vfs-list-item');
+        r.appendChild(el('span', null, resolveShow(n.properties.show || '', item)));
+        if (n.properties.del) {
+          const b = el('button', null, n.properties.del.label);
+          b.onclick = () => { if (run(n.properties.del.action, { collectionName: n.properties.source, item })) render(); };
+          r.appendChild(b);
+        }
+        w.appendChild(r);
+      }
+      return w;
+    }
+    return el('div', null, \`[\${n.type}]\`);
+  };
+
+  const render = () => {
+    g.properties.__screen = g.properties.__screen ?? 0;
+    const root = el('div', 'vfs-app');
+    const t = g.properties.theme || {};
+    root.style.setProperty('--vfs-bg', t.background || '#101018');
+    root.style.setProperty('--vfs-accent', t.accent || '#a879ff');
+    const sc = g.children[g.properties.__screen];
+    if (!sc) { root.textContent = 'No screens.'; mount.replaceChildren(root); return; }
+    const wrap = el('div', 'vfs-screen'), h = el('h2', null, sc.name);
+    wrap.appendChild(h);
+    for (const n of sc.children) wrap.appendChild(renderNode(n));
+    root.appendChild(wrap); mount.replaceChildren(root);
+  };
+
+  render();
+  return { render, store, graph: g, runAction: (a, ctx) => { const ok = run(a, ctx); if (ok) render(); return ok; } };
+}
+
+/* ---------- [C] FOUNDRY ---------- */
+const EXAMPLE = \`APP "My First App" {
+  id: "app.my-first"
+  version: 1
+  THEME { background: "#101018", accent: "#a879ff", style: "dark" }
+  DATA { counter: 0, notes: [] }
+  SCREEN "Home" {
+    TEXT "Welcome to my app"
+    BUTTON "Add one" { DO: INCREMENT counter BY 1 }
+    DISPLAY counter
+    INPUT "Note text" newNote
+    BUTTON "Add note" { DO: CREATE note IN notes { text: newNote } }
+    LIST notes {
+      SHOW: note.text
+      ACTION "Delete" { DO: DELETE note }
+    }
+  }
+}\`;
+
+const $ = id => document.getElementById(id);
+const src = $('src'), pv = $('pv'), status = $('status'), dlg = $('dlg'), out = $('out'), dt = $('dt');
+const safe = v => JSON.stringify(v).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
+const escHtml = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+let live = null;
+const setStatus = (m, c = '') => { status.textContent = m; status.className = c; };
+
+function run() {
+  try {
+    const g = parse(src.value);
+    live = live && live.graph.id === g.id ? runtimeFactory(g, pv, { store: live.store }) : runtimeFactory(g, pv);
+    setStatus(\`✓ "\${g.name}" — \${g.children.length} screen(s)\`, 'o');
+  } catch (e) { setStatus(e.toString ? e.toString() : e.message, 'e'); }
+}
+
+let t; src.oninput = () => { clearTimeout(t); t = setTimeout(run, 250); };
+$('run').onclick = run;
+$('load').onclick = () => { src.value = EXAMPLE; run(); };
+$('reset').onclick = () => { src.value = ''; pv.innerHTML = ''; setStatus('Cleared.', ''); };
+$('clr').onclick = () => { if (live) live = runtimeFactory(live.graph, pv); };
+$('rts').onclick = () => {
+  try { const g = parse(src.value); src.value = serialize(g); run(); setStatus('Round-tripped.', 'o'); }
+  catch (e) { setStatus(e.toString ? e.toString() : e.message, 'e'); }
+};
+
+function showOutput(title, text) { dt.textContent = title; out.value = text; dlg.showModal(); }
+
+$('exp').onclick = () => {
+  try {
+    const g = parse(src.value);
+    const styles = [...document.styleSheets].flatMap(s => { try { return [...s.cssRules]; } catch { return []; } }).map(r => r.cssText).filter(x => x.includes('.vfs-')).join('\n');
+    showOutput('Exported HTML', \`<!doctype html><html><head><meta charset="utf-8"><title>\${escHtml(g.name)}</title>
+<style>body{margin:0;background:#05050a;color:#eee;font-family:system-ui;padding:24px}\${styles}</style>
+</head><body><div id="root"></div>
+<script>
+const GRAPH = JSON.parse(\${JSON.stringify(safe(g))});
+(\${runtimeFactory.toString()})(GRAPH, document.getElementById('root'));
+</\${'script'}></body></html>\`);
+  } catch (e) { setStatus(e.toString ? e.toString() : e.message, 'e'); }
+};
+$('clse').onclick = () => dlg.close();
+$('cpy').onclick = async () => {
+  let ok = false;
+  if (navigator.clipboard && window.isSecureContext) { try { await navigator.clipboard.writeText(out.value); ok = true; } catch {} }
+  if (!ok) {
+    const ta = Object.assign(document.createElement('textarea'), { value: out.value });
+    ta.style.cssText = 'position:fixed;left:-9999px';
+    document.body.appendChild(ta); ta.select();
+    try { ok = document.execCommand('copy'); } catch {}
+    document.body.removeChild(ta);
+  }
+  $('cpy').textContent = ok ? 'Copied!' : 'Copy failed';
+  setTimeout(() => $('cpy').textContent = 'Copy', 1200);
+};
+
+/* ---------- TESTS ---------- */
+const sort = v => Array.isArray(v) ? v.map(sort) : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().filter(k => k !== '__screen').map(k => [k, sort(v[k])])) : v;
+const deepEq = (a, b) => JSON.stringify(sort(a)) === JSON.stringify(sort(b));
+
+$('test').onclick = () => {
+  const R = [], t = (n, f) => { try { f(); R.push(['✓', n]); } catch (e) { R.push(['✗', n + ' — ' + e.message.split('\n')[0]]); } };
+
+  t('parse produces APP graph', () => {
+    const g = parse(EXAMPLE);
+    if (g.type !== 'APP' || !g.id || g.children.length !== 1) throw new Error('bad shape');
+  });
+
+  t('round-trip preserves ids and all fields', () => {
+    const a = parse(EXAMPLE), b = parse(serialize(a));
+    if (!deepEq(a, b)) throw new Error('lost data');
+  });
+
+  t('INCREMENT parses BY', () => {
+    const b = parse(EXAMPLE).children[0].children.find(c => c.type === 'BUTTON' && c.name === 'Add one');
+    if (!b || b.actions[0].by !== 1) throw new Error('bad by');
+  });
+
+  t('parser rejects trailing tokens', () => {
+    try { parse('APP "x" { } junk'); throw new Error('accepted junk'); }
+    catch (e) { if (!/unexpected/.test(e.message)) throw e; }
+  });
+
+  t('parser reports line AND column', () => {
+    try { parse('APP "x" {\n  BADKW\n}'); throw new Error('no throw'); }
+    catch (e) { if (!e.line || !e.col) throw new Error('missing diag'); if (e.line !== 2) throw new Error('wrong line ' + e.line); }
+  });
+
+  t('editObject mutates by id', () => {
+    const g = parse(EXAMPLE), b = g.children[0].children.find(c => c.type === 'BUTTON');
+    editObject(g, b.id, { name: 'Renamed' });
+    if (findById(g, b.id).name !== 'Renamed') throw new Error('not changed');
+  });
+
+  t('edit survives serialize → parse', () => {
+    const g = parse(EXAMPLE), b = g.children[0].children.find(c => c.type === 'BUTTON');
+    editObject(g, b.id, { name: 'Renamed' });
+    const b2 = findById(parse(serialize(g)), b.id);
+    if (!b2 || b2.name !== 'Renamed') throw new Error('lost edit');
+  });
+
+  t('CREATE executes: store gains identified object', () => {
+    const rt = runtimeFactory(parse(EXAMPLE), document.createElement('div'));
+    rt.store.notes = [];
+    if (!rt.runAction({ op: 'CREATE', ref: 'note', collection: 'notes', fields: [{ name: 'text', expr: { k: 'l', v: 'hi' } }] })) throw new Error('false');
+    const it = rt.store.notes[0];
+    if (!it?.id?.startsWith('obj_')) throw new Error('bad id');
+    if (it.type !== 'note' || it.properties.text !== 'hi') throw new Error('bad shape');
+  });
+
+  t('DELETE executes: item removed', () => {
+    const rt = runtimeFactory(parse(EXAMPLE), document.createElement('div'));
+    rt.store.notes = [];
+    rt.runAction({ op: 'CREATE', ref: 'note', collection: 'notes', fields: [{ name: 'text', expr: { k: 'l', v: 'x' } }] });
+    rt.runAction({ op: 'CREATE', ref: 'note', collection: 'notes', fields: [{ name: 'text', expr: { k: 'l', v: 'y' } }] });
+    const target = rt.store.notes[0];
+    if (!rt.runAction({ op: 'DELETE', path: 'note' }, { collectionName: 'notes', item: target })) throw new Error('false');
+    if (rt.store.notes.length !== 1 || rt.store.notes[0].properties.text !== 'y') throw new Error('wrong item');
+  });
+
+  t('INCREMENT executes against store', () => {
+    const rt = runtimeFactory(parse(EXAMPLE), document.createElement('div'));
+    const b = rt.store.counter;
+    rt.runAction({ op: 'INCREMENT', path: 'counter', by: 1 });
+    if (rt.store.counter !== b + 1) throw new Error('not incremented');
+  });
+
+  t('export escapes </script>', () => {
+    const g = parse(EXAMPLE); g.name = '</script><script>x';
+    if (safe(g).includes('</script>')) throw new Error('unescaped');
+  });
+
+  t('connections and config round-trip', () => {
+    const src2 = 'APP "x" { id: "a.b" DATA { n: 0 } SCREEN "S" { BUTTON "B" @obj_test1 { DO: INCREMENT n BY 1 CONNECT "edge" TO obj_other CONFIG { theme: "dark", level: 2 } } } }';
+    const b = parse(src2).children[0].children[0];
+    if (b.connections.length !== 1 || b.configuration.theme !== 'dark') throw new Error('not parsed');
+    const b2 = parse(serialize(parse(src2))).children[0].children[0];
+    if (b2.id !== 'obj_test1' || b2.connections.length !== 1 || b2.configuration.level !== 2) throw new Error('lost');
+  });
+
+  const ok = R.filter(r => r[0] === '✓').length;
+  setStatus(\`\${ok}/\${R.length} tests passed\`, ok === R.length ? 'o' : 'e');
+  showOutput('Test Results', R.map(([m, n]) => \`\${m} \${n}\`).join('\n'));
+};
+
+src.value = EXAMPLE;
+run();
 </script>
 </body></html>
