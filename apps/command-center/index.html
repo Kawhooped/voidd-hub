@@ -21,26 +21,42 @@ header{height:68px;display:flex;align-items:center;justify-content:space-between
 footer{border-top:1px solid #ffffff18;padding:18px 0 28px;color:var(--muted);font-size:11px}
 @media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,1fr)}header{height:auto;padding:15px 0;gap:10px}nav{gap:10px;flex-wrap:wrap;justify-content:flex-end}}
 @media(max-width:500px){.grid{grid-template-columns:1fr}.sectionhead{align-items:flex-start;flex-direction:column}}
+.toolbar label{display:grid;gap:4px}.toolbar label:first-child{flex:1;min-width:min(190px,100%)}
+.card[hidden]{display:none}.card a,.notice a,summary{text-decoration:underline}.card a{overflow-wrap:anywhere}
+details{margin:8px 0 12px}summary{cursor:pointer;color:var(--cyan)}.card .check-result{margin-top:10px}
+button{cursor:pointer}button[aria-disabled="true"]{cursor:wait;opacity:.65}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
 </style>
 </head>
 <body><div class="wrap">
 <header><a class="brand" href="../../">V O I D . L I F E</a><nav><a href="../../">Home</a><a href="../../foundry/">Foundry</a><a href="../model-browser/">Models</a><a href="../living-worlds/">Worlds</a><a href="../voice-network/">Voice</a></nav></header>
 <main>
-<section class="hero"><div class="eyebrow">VOID / NETWORK OPERATIONS</div><h1>Command <span style="font-family:Georgia,serif;color:var(--violet);font-weight:400">Center</span></h1><p>One live index for the tools, experiments, and systems in our network. Find a project, open it, inspect its source, and keep the catalog organized.</p></section>
+<section class="hero"><div class="eyebrow">VOID / NETWORK OPERATIONS</div><h1>Command <span style="font-family:Georgia,serif;color:var(--violet);font-weight:400">Center</span></h1><p>Browse the network catalog, check public URLs, and track work in the repository.</p></section>
 <div class="stats"><div class="stat"><b id="total">—</b><span>Registered projects</span></div><div class="stat"><b id="tools">—</b><span>Tools</span></div><div class="stat"><b id="experiments">—</b><span>Experiments</span></div><div class="stat"><b id="games">—</b><span>Games</span></div></div>
-<div class="toolbar"><input id="search" type="search" placeholder="Search projects, tags, descriptions…"><select id="type"><option value="">All project types</option><option value="tool">Tools</option><option value="experiment">Experiments</option><option value="game">Games</option><option value="research">Research</option></select><a class="button secondary" href="https://github.com/Kawhooped/voidd-hub/edit/dd-main/api/feed.json" target="_blank" rel="noopener">Edit project registry ↗</a><a class="button secondary" href="https://github.com/Kawhooped/voidd-hub" target="_blank" rel="noopener">Open repository ↗</a></div>
-<div class="sectionhead"><h2>Project network</h2><span class="muted" id="count">Loading registry…</span></div>
-<section class="grid" id="projects"><div class="empty">Loading the VOID project registry…</div></section>
-<div class="notice"><strong>Control boundary:</strong> this page reads the shared project registry and links to each project's live page and source. It does not yet write files, change deployments, or execute remote actions. Those operations need an authenticated control service; never put a GitHub token in this public page.</div>
+<div class="toolbar">
+  <label>Search projects <input id="search" type="search" placeholder="Title, tags, description, URL"></label>
+  <label>Project type <select id="type"><option value="">All types</option></select></label>
+  <label>URL status <select id="status">
+    <option value="">All statuses</option><option>Unchecked</option><option>Checking</option>
+    <option>Reachable</option><option>Failed</option><option>Unknown</option>
+  </select></label>
+</div>
+<div class="sectionhead"><h2>Project network</h2><span class="muted" id="count" role="status">Loading registry…</span></div>
+<p class="muted">Checks record the HTTP response visible to this browser. If the browser can’t read a response, the result is Unknown.</p>
+<section class="grid" id="projects" aria-label="Registered projects"></section>
+<p class="empty" id="catalog-message" hidden></p>
+<section class="notice" aria-labelledby="tasks-heading">
+  <h2 id="tasks-heading">Task board</h2>
+  <p><a href="../../api/tasks.json">View JSON</a> · <a href="https://github.com/Kawhooped/voidd-hub/edit/dd-main/api/tasks.json">Propose a task update on GitHub</a></p>
+  <div class="grid" id="tasks" aria-live="polite">Loading tasks…</div>
+</section>
+<section class="notice" aria-labelledby="new-heading">
+  <h2 id="new-heading">New project</h2>
+  <p>Choose a <a href="https://github.com/Kawhooped/voidd-hub/tree/dd-main/templates#readme">Foundry starter</a>, follow its checklist, and <a href="https://github.com/Kawhooped/voidd-hub/edit/dd-main/api/feed.json">register the project</a> once it has a public URL.</p>
+</section>
 </main>
 <footer><a href="../../">← VOID.LIFE</a> · Command Center · Registry: <a href="../../api/feed.json">api/feed.json</a></footer>
 </div>
-<script>
-const $=id=>document.getElementById(id);let projects=[];
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function sourceUrl(url){try{const u=new URL(url);const prefix="/voidd-hub/";if(u.hostname==="kawhooped.github.io"&&u.pathname.startsWith(prefix)){const path=u.pathname.slice(prefix.length).replace(/\/$/,"");return "https://github.com/Kawhooped/voidd-hub/tree/dd-main/"+path}return ""}catch(_){return ""}}
-function render(){const q=$("search").value.toLowerCase().trim(),type=$("type").value;const rows=projects.filter(p=>(!type||p.type===type)&&(!q||[p.title,p.description,p.type,...(p.tags||[])].join(" ").toLowerCase().includes(q)));$("count").textContent=rows.length+" of "+projects.length+" projects";$("projects").innerHTML=rows.length?rows.map(p=>{const source=sourceUrl(p.url);return '<article class="card"><div class="tag">'+esc(p.type||"project")+'</div><h3>'+esc(p.title)+'</h3><p>'+esc(p.description)+'</p><div class="pills">'+(p.tags||[]).slice(0,5).map(t=>'<span class="pill">'+esc(t)+'</span>').join("")+'</div><div class="actions"><a href="'+esc(p.url)+'" target="_blank" rel="noopener">Open project ↗</a>'+(source?'<a href="'+esc(source)+'" target="_blank" rel="noopener">Inspect source ↗</a>':'')+'</div></article>'}).join(""):'<div class="empty">No projects match that search.</div>'}
-async function init(){try{const res=await fetch("../../api/feed.json",{cache:"no-store"});if(!res.ok)throw new Error("Registry returned "+res.status);const data=await res.json();projects=Array.isArray(data.projects)?data.projects:[];$("total").textContent=projects.length;$("tools").textContent=projects.filter(p=>p.type==="tool").length;$("experiments").textContent=projects.filter(p=>p.type==="experiment").length;$("games").textContent=projects.filter(p=>p.type==="game").length;render()}catch(e){$("count").textContent="Registry unavailable";$("projects").innerHTML='<div class="empty">Could not load api/feed.json. '+esc(e.message)+'</div>'}}
-$("search").addEventListener("input",render);$("type").addEventListener("change",render);init();
-</script>
-</body></html>
+<script src="./app.js" defer></script>
+</body>
+</html>

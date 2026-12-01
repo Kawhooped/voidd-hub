@@ -60,7 +60,7 @@
         "operations"
       ],
       "url": "https://kawhooped.github.io/voidd-hub/apps/command-center/",
-      "description": "A live dashboard for the VOID network: search registered projects, see project counts, open tools, and inspect their source repositories."
+      "description": "Search registered projects, check public URLs, inspect project details, and view the versioned task board."
     },
     {
       "id": "void-model-browser",

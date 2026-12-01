@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "tasks": [
+    {
+      "id": "review-control-center",
+      "title": "Review the control center against issue #1",
+      "projectId": "void-command-center",
+      "status": "todo"
+    }
+  ]
+}
